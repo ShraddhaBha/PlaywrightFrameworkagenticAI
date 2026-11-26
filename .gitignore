@@ -1,0 +1,16 @@
+## .NET build output
+bin/
+obj/
+
+## Visual Studio user-specific files
+.vs/
+*.user
+*.suo
+
+## Test output
+TestResults/
+*.trx
+
+## Local environment files
+*.local.json
+!.config/appsettings*.json
