@@ -66,4 +66,5 @@ jobs:
           path: |
             TestResults/
             bin/Release/net10.0/TestResults/
+            reports/html/
           if-no-files-found: warn
