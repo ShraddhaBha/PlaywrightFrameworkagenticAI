@@ -36,9 +36,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include=".github\" />
+    <Folder Include=".github\Workflows\" />
     <Folder Include="Framework\Configuration\" />
     <Folder Include="Framework\Runtime\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include=".github\workflows\playwright.yml" />
   </ItemGroup>
 
 </Project>
