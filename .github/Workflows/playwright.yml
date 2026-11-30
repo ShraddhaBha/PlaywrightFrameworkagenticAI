@@ -40,6 +40,16 @@ jobs:
           --logger "trx;LogFileName=test-results.trx"
           --results-directory TestResults
 
+      - name: Publish test summary
+        if: always()
+        shell: pwsh
+        run: |
+          $report = "bin/Release/net10.0/TestResults/report.html"
+          if (Test-Path $report) {
+            "### Playwright test report" >> $env:GITHUB_STEP_SUMMARY
+            Get-Content $report | Select-Object -First 20 >> $env:GITHUB_STEP_SUMMARY
+          }
+
       - name: Upload HTML report
         if: always()
         uses: actions/upload-artifact@v4
