@@ -10,6 +10,8 @@ public static class FrameworkRuntime
 	private static IBrowser? browser;
 
 	public static IServiceProvider Services { get; private set; } = null!;
+	public static string BrowserName { get; private set; } = "Chromium";
+	public static string BrowserVersion { get; private set; } = "Unknown";
 
 	public static async Task InitializeAsync()
 	{
@@ -19,6 +21,8 @@ public static class FrameworkRuntime
 		var settings = SettingsLoader.Load();
 		playwright = await Playwright.CreateAsync();
 		browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = settings.Headless });
+		BrowserName = browser.BrowserType.Name;
+		BrowserVersion = browser.Version;
 		Services = new ServiceCollection()
 			.AddSingleton(settings)
 			.AddSingleton(playwright)

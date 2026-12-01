@@ -23,6 +23,8 @@ public abstract class UiTestBase : TestBase
 	[TearDown]
 	public async Task ClosePageAsync()
 	{
+		if (Page is not null && TestContext.CurrentContext.Result.Outcome.Status == NUnit.Framework.Interfaces.TestStatus.Failed)
+			await ReportWriter.CaptureScreenshotAsync(ReportTestId, Page);
 		if (Page is not null)
 			await Page.Context.CloseAsync();
 	}

@@ -1,8 +1,9 @@
 using agenticAIFrameworkPlaywright.Configurations;
+using agenticAIFrameworkPlaywright.Utilities;
 
 namespace agenticAIFrameworkPlaywright.Tests;
 
-public sealed class FrameworkSmokeTests
+public sealed class FrameworkSmokeTests : TestBase
 {
 	[Test]
 	public void Framework_configuration_is_loaded()
